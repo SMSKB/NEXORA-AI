@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nexora AI - BD Traders Hub</title>
+    <style>
+        /* =========================================
+           NEXORA AI - PROFESSIONAL THEME
+           Based on BD Traders Hub Logo Colors
+           ========================================= */
+        :root {
+            --bg-deep: #0a0d12;         /* Deepest background */
+            --bg-panel: #131a24;        /* Dark teal-tinted panel */
+            --bg-hover: #1c2636;        /* Lighter teal-gray for hover */
+            --border-color: #202d3f;    /* Subtle panel borders */
+            --brand-orange: #e67e22;    /* Primary highlight (from logo) */
+            --brand-orange-glow: rgba(230, 126, 34, 0.4);
+            --brand-cyan: #00bcd4;      /* AI / Tech accent */
+            --brand-cyan-glow: rgba(0, 188, 212, 0.5);
+            --text-main: #f0f4f8;       /* Crisp white/gray */
+            --text-muted: #7b8b9e;      /* Muted text */
+            --up-color: #2ebd85;        /* Bullish Green */
+            --down-color: #e0294a;      /* Bearish Red */
+            --warn-color: #f1c40f;      /* Warning Yellow/Orange */
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-deep); color: var(--text-muted); margin: 0; padding: 0; overflow: hidden; display: flex; height: 100vh; user-select: none; }
+        
+        /* SIDEBAR */
+        #sidebar { width: 65px; background: linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-deep) 100%); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; align-items: center; padding-top: 20px; gap: 20px; z-index: 50; flex-shrink: 0; box-shadow: 2px 0 15px rgba(0,0,0,0.5); }
+        .side-btn { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 20px; color: var(--text-muted); background-color: transparent; }
+        .side-btn:hover { background-color: var(--bg-hover); color: var(--text-main); transform: scale(1.05); }
+        .side-btn.active { background-color: var(--bg-hover); color: var(--brand-orange); box-shadow: inset 3px 0 0 var(--brand-orange); }
+        
+        /* AI VISION BUTTON HIGHLIGHT */
+        .ai-btn { border: 1px solid rgba(0, 188, 212, 0.3); color: var(--brand-cyan); box-shadow: 0 0 10px rgba(0, 188, 212, 0.1); }
+        .ai-btn.active-ai { background-color: rgba(0, 188, 212, 0.15); color: var(--brand-cyan); border-color: var(--brand-cyan); box-shadow: 0 0 15px var(--brand-cyan-glow); }
+
+        /* MAIN CONTENT AREA */
+        #main-content { flex-grow: 1; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+
+        /* BRAND HEADER */
+        #brand-header { background: var(--bg-panel); padding: 10px 0; display: flex; justify-content: center; align-items: center; border-bottom: 2px solid var(--brand-orange); box-shadow: 0 4px 20px rgba(0,0,0,0.6); z-index: 20; }
+        .brand-container { display: flex; flex-direction: column; align-items: center; text-decoration: none; cursor: pointer; line-height: 1.1; transition: 0.3s; }
+        .brand-line-1 { color: #ffffff; font-size: 24px; font-weight: 900; letter-spacing: 4px; text-shadow: 0 0 10px rgba(255,255,255,0.2); margin-bottom: 3px; font-family: 'Arial Black', Impact, sans-serif; }
+        .brand-line-1 span { color: var(--brand-cyan); text-shadow: 0 0 15px var(--brand-cyan-glow); }
+        .brand-line-2 { color: var(--brand-orange); font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+
+        /* TABS BAR */
+        #top-bar { background-color: var(--bg-panel); height: 50px; display: flex; align-items: center; padding: 0 15px; border-bottom: 1px solid var(--border-color); gap: 10px; z-index: 15; }
+        #add-btn-wrapper { position: relative; }
+        #add-btn { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; border: none; width: 36px; height: 36px; border-radius: 8px; font-size: 22px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3); }
+        #add-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        #tabs-container { display: flex; gap: 5px; height: 100%; align-items: flex-end; flex-grow: 1; overflow-x: auto; padding-left: 5px; }
+        #tabs-container::-webkit-scrollbar { display: none; }
+        .tab { background-color: var(--bg-deep); color: var(--text-muted); padding: 12px 20px; border-radius: 8px 8px 0 0; cursor: pointer; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px; border-top: 3px solid transparent; transition: 0.2s; white-space: nowrap; border-left: 1px solid transparent; border-right: 1px solid transparent; }
+        .tab.active { background-color: var(--bg-panel); color: var(--text-main); border-top: 3px solid var(--brand-orange); border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); }
+        .tab-close { font-size: 16px; color: var(--text-muted); cursor: pointer; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); transition: 0.2s; }
+        .tab-close:hover { background-color: var(--down-color); color: white; }
+
+        /* POPUPS */
+        .popup-box { display: none; position: absolute; background-color: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 10px; z-index: 2000; box-shadow: 0 15px 40px rgba(0,0,0,0.8); flex-direction: column; overflow: hidden; backdrop-filter: blur(10px); }
+        .popup-header { background-color: rgba(0,0,0,0.2); padding: 12px; font-size: 13px; font-weight: 800; color: var(--brand-cyan); border-bottom: 1px solid var(--border-color); text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+        
+        #advanced-menu { top: 50px; left: 0; width: 320px; max-width: 90vw; }
+        .menu-cat-container { display: flex; background-color: rgba(0,0,0,0.1); border-bottom: 1px solid var(--border-color); }
+        .menu-cat { flex: 1; text-align: center; padding: 12px 0; font-size: 12px; font-weight: bold; cursor: pointer; border-bottom: 2px solid transparent; transition: 0.2s; color: var(--text-muted); }
+        .menu-cat.active { color: var(--brand-orange); border-bottom: 2px solid var(--brand-orange); background-color: rgba(230, 126, 34, 0.05); }
+        .menu-list { max-height: 300px; overflow-y: auto; padding: 5px 0; }
+        .menu-item { padding: 12px 20px; color: var(--text-main); cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; border-left: 2px solid transparent; }
+        .menu-item:hover { background-color: var(--bg-hover); border-left: 2px solid var(--brand-cyan); }
+
+        .active-indicator-item { background: rgba(0, 188, 212, 0.05); border-left: 3px solid var(--brand-cyan); color: white; }
+        .remove-ind { color: var(--down-color); font-weight: bold; padding: 2px 8px; border-radius: 4px; background: rgba(224, 41, 74, 0.1); cursor: pointer; transition: 0.2s; }
+        .remove-ind:hover { background: var(--down-color); color: white; }
+
+        #support-popup { top: 80px; left: 75px; width: 280px; padding-bottom: 15px; max-width: 80vw; }
+        .support-btn { background: linear-gradient(135deg, var(--brand-orange), #d35400); color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: bold; margin: 10px auto 0; display: block; width: fit-content; box-shadow: 0 4px 15px var(--brand-orange-glow); transition: 0.2s; }
+        .support-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* CHART AREA */
+        #chart-box { flex-grow: 1; margin: 15px; position: relative; background-color: #0c1117; border: 1px solid var(--border-color); border-radius: 12px; box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 5px 20px rgba(0,0,0,0.4); overflow: hidden; cursor: crosshair; touch-action: none; }
+        #chart-box:active { cursor: grabbing; }
+        #chart-box.drawing-mode { cursor: crosshair !important; }
+        canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+        .chart-tools { position: absolute; bottom: 40px; left: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 10; }
+        .tool-btn { background-color: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-color); width: 42px; height: 42px; border-radius: 8px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.5); backdrop-filter: blur(5px); }
+        .tool-btn:hover { background-color: var(--bg-hover); transform: translateX(3px); border-color: var(--brand-cyan); color: var(--brand-cyan); }
+        .tool-btn.active-tool { background-color: rgba(0, 188, 212, 0.1); border-color: var(--brand-cyan); color: var(--brand-cyan); }
+
+        #draw-popup { bottom: 140px; left: 70px; width: 200px; }
+        #type-popup { bottom: 90px; left: 70px; width: 180px; }
+        #indicator-popup { bottom: 40px; left: 70px; width: 260px; }
+
+        #live-clock { position: absolute; top: 15px; left: 15px; font-size: 12px; font-weight: 700; color: var(--text-muted); pointer-events: none; z-index: 10; letter-spacing: 1px; background: rgba(0,0,0,0.3); padding: 5px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
+        
+        #zoom-btn { position: absolute; bottom: 40px; right: 20px; background-color: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-color); padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: 0.2s; }
+        #zoom-btn:hover { background-color: var(--bg-hover); border-color: var(--brand-cyan); color: var(--brand-cyan); }
+
+        /* MOBILE RESPONSIVE CSS */
+        @media (max-width: 768px) {
+            #sidebar { width: 55px; gap: 15px; padding-top: 15px; }
+            .side-btn { width: 38px; height: 38px; font-size: 18px; }
+            #brand-header .brand-line-1 { font-size: 18px; letter-spacing: 2px; }
+            #brand-header .brand-line-2 { font-size: 8px; letter-spacing: 1px; }
+            .chart-tools { bottom: 35px; left: 10px; flex-direction: row; }
+            .tool-btn:hover { transform: translateY(-3px); }
+            #draw-popup, #type-popup, #indicator-popup { bottom: 85px; left: 10px; }
+            #zoom-btn { bottom: 40px; right: 15px; }
+            #chart-box { margin: 10px; border-radius: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="side-btn active" title="Trade">📈</div>
+        <div class="side-btn ai-btn" id="ai-vision-btn" title="Toggle Nexora X-Ray Vision" onclick="toggleAIVision()">👁️</div>
+        <div class="side-btn" title="Support" onclick="togglePopup('support-popup')">🎧</div>
+        <div class="side-btn" title="Account">👤</div>
+        <div class="side-btn" title="More">⋮</div>
+    </div>
+
+    <div id="main-content">
+        <div id="brand-header">
+            <a href="https://t.me/bdtradershuboffitial" target="_blank" class="brand-container">
+                <div class="brand-line-1">NEXORA <span>AI</span></div>
+                <div class="brand-line-2">A Product by BD Traders Hub</div>
+            </a>
+        </div>
+
+        <div id="top-bar">
+            <div id="add-btn-wrapper">
+                <button id="add-btn" onclick="togglePopup('advanced-menu')">+</button>
+                <div id="advanced-menu" class="popup-box">
+                    <div class="menu-cat-container">
+                        <div class="menu-cat active" onclick="showCategory('Forex')">Currencies</div>
+                        <div class="menu-cat" onclick="showCategory('OTC')">OTC</div>
+                        <div class="menu-cat" onclick="showCategory('Crypto')">Crypto</div>
+                        <div class="menu-cat" onclick="showCategory('Stock')">Stocks</div>
+                    </div>
+                    <div class="menu-list" id="menu-list"></div>
+                </div>
+            </div>
+            <div id="tabs-container"></div>
+        </div>
+
+        <div id="chart-box">
+            <div id="live-clock">--:--:--</div>
+            
+            <div class="chart-tools">
+                <div id="btn-draw" class="tool-btn" onclick="togglePopup('draw-popup')" title="Draw Tools">✏️</div>
+                <div class="tool-btn" onclick="togglePopup('type-popup')" title="Chart Type">📊</div>
+                <div class="tool-btn" onclick="togglePopup('indicator-popup')" title="Indicators">📉</div>
+            </div>
+            
+            <button id="zoom-btn">🔍 Zoom / Reset</button>
+            <canvas id="myCanvas"></canvas>
+        </div>
+    </div>
+
+    <!-- POPUPS -->
+    <div id="support-popup" class="popup-box">
+        <div class="popup-header">Nexora Support</div>
+        <div class="support-text" style="color:var(--text-main); padding:15px; text-align:center; font-size: 13px; line-height: 1.5;">Need assistance with the algorithm or your account? Connect with our team on Telegram.</div>
+        <a href="https://t.me/bdtradershuboffitial" target="_blank" class="support-btn">Message Admin</a>
+    </div>
+
+    <div id="draw-popup" class="popup-box">
+        <div class="popup-header">Drawing Tools</div>
+        <div class="menu-item" onclick="activateDrawTool('hline')">➖ Horizontal Line</div>
+        <div class="menu-item" onclick="activateDrawTool('vline')">| Vertical Line</div>
+        <div class="menu-item" onclick="activateDrawTool('extended')">↗ Extended Line</div>
+        <div class="menu-item" onclick="clearDrawings()" style="color:var(--down-color); font-weight:bold; justify-content:center; border-top: 1px solid var(--border-color); margin-top: 5px;">🗑️ Clear All</div>
+    </div>
+
+    <div id="type-popup" class="popup-box">
+        <div class="popup-header">Chart Type</div>
+        <div class="menu-item" onclick="setChartType('candle')">🕯️ Candlestick</div>
+        <div class="menu-item" onclick="setChartType('area')">🌊 Area (Line)</div>
+    </div>
+
+    <div id="indicator-popup" class="popup-box">
+        <div class="popup-header">Indicators</div>
+        <div class="menu-item" onclick="addIndicator('sma')">📈 Moving Average (SMA)</div>
+        <div class="menu-item" onclick="addIndicator('rsi')">📉 RSI Oscillator</div>
+        <div class="popup-header" style="margin-top:5px; background: rgba(0,0,0,0.1);">Active Modules</div>
+        <div class="menu-list" id="active-indicators-list">
+            <div style="text-align:center; padding:15px; color:var(--text-muted); font-size:12px;">No active indicators</div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+        const SERVER_URL = 'https://bth-ai.onrender.com/api/candles'; // UPDATE THIS FOR PRODUCTION
+
+        const MARKETS = {
+            Forex:[
+                "EUR_USD", "GBP_USD", "USD_JPY", "AUD_USD", "USD_CAD", 
+                "USD_CHF", "NZD_USD", "EUR_JPY", "GBP_JPY", "EUR_GBP", 
+                "AUD_JPY", "EUR_CHF", "GBP_CHF", "CAD_JPY", "EUR_CAD", 
+                "AUD_CAD", "AUD_CHF", "GBP_AUD", "GBP_CAD", "CHF_JPY", "XAU_USD"
+            ],
+            OTC:["USD_BDT (OTC)", "USD_BRL (OTC)", "USD_PHP (OTC)", "NZD_JPY (OTC)", "EUR_SGD (OTC)", "USD_NGN (OTC)"],
+            Crypto:["BTC_USD", "ETH_USD", "LTC_USD", "XRP_USD", "SOL_USD"],
+            Stock:["AAPL", "TSLA", "AMZN", "MSFT", "GOOGL"]
+        };
+
+        let openTabs =["EUR_USD"], activeMarket = "EUR_USD", isZoomed = false, chartType = 'candle';
+        let targetData =[], animAvgCandle = null, lastRealTime = null, fetchInterval = null;
+        let panX = 0, isDragging = false, dragStartX = 0, slideOffset = 0, autoSnapToLive = false, snapTimer = null;
+        let currentMinPrice = 0, currentMaxPrice = 0;
+
+        let activeIndicators =[]; 
+        let activeDrawings =[]; 
+        let pendingDrawTool = null, drawStep = 0, tempDrawData = null, mouseX = 0, mouseY = 0; 
+
+        let showAIVision = false;
+        let aiAnalysis = null;
+
+        // Theme Colors mapped for Canvas
+        const theme = {
+            bgMain: '#0c1117',
+            bgPanel: '#131a24',
+            gridLine: 'rgba(255,255,255,0.03)',
+            textMain: '#f0f4f8',
+            textMuted: '#7b8b9e',
+            bullish: '#2ebd85',
+            bearish: '#e0294a',
+            warning: '#f39c12',
+            cyan: '#00bcd4',
+            panelAlpha: 'rgba(19, 26, 36, 0.9)'
+        };
+
+        function getVisibleSlots() {
+            let isMobile = window.innerWidth < 768;
+            return isZoomed ? (isMobile ? 12 : 15) : (isMobile ? 22 : 30);
+        }
+
+        function toggleAIVision() {
+            showAIVision = !showAIVision;
+            const btn = document.getElementById('ai-vision-btn');
+            if(showAIVision) btn.classList.add('active-ai'); else btn.classList.remove('active-ai');
+            fetchChartData(activeMarket); 
+        }
+
+        function togglePopup(id) {
+            document.querySelectorAll('.popup-box').forEach(el => { if(el.id !== id) el.style.display = 'none'; });
+            const el = document.getElementById(id); 
+            el.style.display = el.style.display === 'flex' ? 'none' : 'flex';
+            if (id === 'indicator-popup') renderActiveIndicators();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.popup-box') && !e.target.closest('.tool-btn') && !e.target.closest('#add-btn') && !e.target.closest('.side-btn')) {
+                document.querySelectorAll('.popup-box').forEach(el => el.style.display = 'none');
+            }
+        });
+
+        function renderTabs() {
+            const container = document.getElementById('tabs-container'); container.innerHTML = '';
+            openTabs.forEach(market => {
+                const tab = document.createElement('div'); tab.className = `tab ${market === activeMarket ? 'active' : ''}`;
+                tab.innerHTML = `<span onclick="switchMarket('${market}')">${market.replace('_', '/')}</span>`;
+                const close = document.createElement('span'); close.className = 'tab-close'; close.innerText = '×';
+                close.onclick = (e) => { e.stopPropagation(); closeTab(market); };
+                tab.appendChild(close); container.appendChild(tab);
+            });
+        }
+
+        function showCategory(cat) {
+            document.querySelectorAll('.menu-cat').forEach(el => { if(el.getAttribute('onclick').includes(cat)) el.classList.add('active'); else el.classList.remove('active'); });
+            const list = document.getElementById('menu-list'); list.innerHTML = '';
+            MARKETS[cat].forEach(market => {
+                const item = document.createElement('div'); item.className = 'menu-item';
+                const payout = cat === 'OTC' ? '95%' : (cat === 'Forex' ? '89%' : '80%');
+                item.innerHTML = `<span style="color:var(--text-main); font-weight:bold;">${market.replace('_', '/')}</span> <span style="color:var(--brand-cyan); font-weight:bold;">${payout}</span>`;
+                item.onclick = () => { togglePopup('advanced-menu'); if (!openTabs.includes(market)) openTabs.push(market); switchMarket(market); };
+                list.appendChild(item);
+            });
+        }
+
+        function switchMarket(market) { 
+            activeMarket = market; panX = 0; slideOffset = 0; animAvgCandle = null; currentMinPrice = 0; currentMaxPrice = 0; aiAnalysis = null; activeDrawings =[]; renderTabs(); 
+            if(fetchInterval) clearInterval(fetchInterval);
+            fetchChartData(activeMarket);
+            fetchInterval = setInterval(() => fetchChartData(activeMarket), 1000);
+        }
+        function closeTab(market) { openTabs = openTabs.filter(m => m !== market); if (openTabs.length === 0) { openTabs.push("EUR_USD"); switchMarket("EUR_USD"); } else if (market === activeMarket) switchMarket(openTabs[openTabs.length - 1]); else renderTabs(); }
+
+        function addIndicator(type) {
+            let period = parseInt(prompt(`Enter period for ${type.toUpperCase()}:`, "14"));
+            if (period > 0) {
+                if (type === 'rsi' && activeIndicators.find(i => i.type === 'rsi')) { alert("Only one RSI can be active at a time."); return; }
+                activeIndicators.push({ id: Date.now(), type: type, period: period }); renderActiveIndicators();
+            }
+        }
+        function removeIndicator(id) { activeIndicators = activeIndicators.filter(i => i.id !== id); renderActiveIndicators(); }
+
+        function renderActiveIndicators() {
+            const list = document.getElementById('active-indicators-list'); list.innerHTML = '';
+            if (activeIndicators.length === 0) { list.innerHTML = '<div style="text-align:center; padding:15px; color:var(--text-muted); font-size:12px;">No active modules</div>'; return; }
+            activeIndicators.forEach(ind => {
+                const item = document.createElement('div'); item.className = 'menu-item active-indicator-item';
+                item.innerHTML = `<span>${ind.type.toUpperCase()} (${ind.period})</span> <span class="remove-ind" onclick="removeIndicator(${ind.id})">×</span>`;
+                list.appendChild(item);
+            });
+        }
+
+        function setChartType(type) { chartType = type; togglePopup('type-popup'); }
+        function activateDrawTool(tool) { pendingDrawTool = tool; drawStep = 0; document.getElementById('chart-box').classList.add('drawing-mode'); document.getElementById('btn-draw').classList.add('active-tool'); togglePopup('draw-popup'); }
+        function clearDrawings() { activeDrawings =[]; togglePopup('draw-popup'); }
+
+        const chartBox = document.getElementById('chart-box');
+
+        function handleDragStart(x, y) { isDragging = true; dragStartX = x; autoSnapToLive = false; clearTimeout(snapTimer); }
+        function handleDragMove(x, y) { 
+            const rect = canvas.getBoundingClientRect(); mouseX = x - rect.left; mouseY = y - rect.top;
+            if (isDragging) { panX += (x - dragStartX); dragStartX = x; }
+        }
+        function handleDragEnd(x, y) {
+            isDragging = false; 
+            if (Math.abs(x - dragStartX) < 5 && pendingDrawTool) {
+                const rect = canvas.getBoundingClientRect(); const mX = x - rect.left; const mY = y - rect.top;
+                
+                const drawRsiBox = activeIndicators.find(i=>i.type==='rsi') || showAIVision;
+                const chartH = drawRsiBox ? (chartBox.clientHeight - 30) * 0.75 : chartBox.clientHeight - 30;
+
+                const spc = (chartBox.clientWidth - 60) / getVisibleSlots();
+                let price = currentMinPrice + ((chartH - mY) / chartH) * (currentMaxPrice - currentMinPrice);
+                let indexOffset = Math.round(((chartBox.clientWidth - 60 - 5*spc + panX) - mX) / spc);
+
+                if (pendingDrawTool === 'hline') { activeDrawings.push({ type: 'hline', price: price }); resetTool(); } 
+                else if (pendingDrawTool === 'vline') { activeDrawings.push({ type: 'vline', indexOffset: indexOffset }); resetTool(); } 
+                else if (pendingDrawTool === 'extended') {
+                    if (drawStep === 0) { tempDrawData = { type: 'extended', p1: { idx: indexOffset, price: price } }; drawStep = 1; } 
+                    else if (drawStep === 1) { tempDrawData.p2 = { idx: indexOffset, price: price }; activeDrawings.push(tempDrawData); resetTool(); }
+                }
+            }
+            clearTimeout(snapTimer); snapTimer = setTimeout(() => { autoSnapToLive = true; }, 30000); 
+        }
+
+        chartBox.addEventListener('mousedown', (e) => handleDragStart(e.clientX, e.clientY));
+        chartBox.addEventListener('mousemove', (e) => handleDragMove(e.clientX, e.clientY));
+        chartBox.addEventListener('mouseup', (e) => handleDragEnd(e.clientX, e.clientY));
+
+        chartBox.addEventListener('touchstart', (e) => { e.preventDefault(); handleDragStart(e.touches[0].clientX, e.touches[0].clientY); }, {passive: false});
+        chartBox.addEventListener('touchmove', (e) => { e.preventDefault(); handleDragMove(e.touches[0].clientX, e.touches[0].clientY); }, {passive: false});
+        chartBox.addEventListener('touchend', (e) => { handleDragEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY); });
+
+        function resetTool() { pendingDrawTool = null; drawStep = 0; tempDrawData = null; document.getElementById('chart-box').classList.remove('drawing-mode'); document.getElementById('btn-draw').classList.remove('active-tool'); }
+
+        document.getElementById('zoom-btn').onclick = () => { isZoomed = !isZoomed; panX = 0; };
+        
+        function resize() { 
+            let dpr = window.devicePixelRatio || 1;
+            canvas.width = chartBox.clientWidth * dpr; 
+            canvas.height = chartBox.clientHeight * dpr; 
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0); 
+        }
+        window.addEventListener('resize', resize); resize();
+
+        async function fetchChartData(pair) {
+            try {
+                const response = await fetch(`${SERVER_URL}/${pair}`); if (!response.ok) return;
+                let data = await response.json();
+                for (let i = 1; i < data.length; i++) {
+                    data[i].open = data[i - 1].close;
+                    if (data[i].open > data[i].high) data[i].high = data[i].open;
+                    if (data[i].open < data[i].low) data[i].low = data[i].open;
+                }
+                let newRealTime = data[data.length - 1].time;
+                if (lastRealTime && newRealTime !== lastRealTime) { slideOffset += ((chartBox.clientWidth - 60) / getVisibleSlots()); }
+                lastRealTime = newRealTime; 
+                targetData = data;
+                
+                aiAnalysis = calculateAIVision(targetData);
+            } catch (error) { console.error(error); }
+        }
+
+        function lerp(start, end, amt) { return (1 - amt) * start + amt * end; }
+
+        /* =======================================================
+           🤖 NEXORA ENGINE: Confluence & Risk Diagnostics
+           ======================================================= */
+        function calculateAIVision(data) {
+            if (!data || data.length < 150) return null;
+
+            let result = { probUp: 50, probDown: 50, rawProbUp: 50, rawProbDown: 50, bullishFactors:[], bearishFactors:[], superTrend:[], stDir:[], sniperSignals:[], rsiData:[] };
+            let lastIdx = data.length - 1; 
+            
+            let atrArr = new Array(data.length).fill(0);
+            let trArr = new Array(data.length).fill(0);
+            let hl2Arr = new Array(data.length).fill(0);
+            let rsiArr = new Array(data.length).fill(50);
+            let ema9Arr = new Array(data.length).fill(0);
+            
+            let g = 0, l = 0;
+            let k = 2 / (9 + 1); 
+
+            for(let i=1; i<data.length; i++) {
+                let c = data[i], p = data[i-1];
+                hl2Arr[i] = (c.high + c.low) / 2;
+                trArr[i] = Math.max(c.high - c.low, Math.abs(c.high - p.close), Math.abs(c.low - p.close));
+                
+                ema9Arr[i] = i === 1 ? c.close : (c.close * k) + (ema9Arr[i-1] * (1 - k));
+
+                if (i <= 10) atrArr[i] = trArr.slice(1, i+1).reduce((a,b)=>a+b, 0) / i;
+                else atrArr[i] = ((atrArr[i-1] * 9) + trArr[i]) / 10;
+
+                let ch = c.close - p.close;
+                if (i <= 14) {
+                    if(ch>0) g+=ch; else l-=ch;
+                    if(i === 14) rsiArr[i] = 100-(100/(1+((g/14)/(l/14))));
+                } else {
+                    g = ((g*13)+(ch>0?ch:0))/14; l = ((l*13)+(ch<0?-ch:0))/14;
+                    rsiArr[i] = 100-(100/(1+(l===0?100:g/l)));
+                }
+            }
+            result.ema9 = ema9Arr;
+
+            // --- MT4 DYNAMIC RSI BANDS ---
+            let bandPeriod = 20;
+            for(let i = 15; i < data.length; i++) {
+                let sum = 0, count = 0;
+                for(let j=0; j<bandPeriod; j++) { if (i-j >= 0) { sum += rsiArr[i-j]; count++; } }
+                let rMA = count > 0 ? sum / count : 50;
+                let varSum = 0;
+                for(let j=0; j<bandPeriod; j++) { if (i-j >= 0) varSum += Math.pow(rsiArr[i-j] - rMA, 2); }
+                let rStd = count > 0 ? Math.sqrt(varSum / count) : 0;
+                
+                let upper = rMA + (rStd * 2.2); 
+                let lower = rMA - (rStd * 2.2);
+
+                let signal = null;
+                if (i > 0) {
+                    if (rsiArr[i-1] < lower && rsiArr[i] > lower) signal = 'buy';
+                    if (rsiArr[i-1] > upper && rsiArr[i] < upper) signal = 'sell';
+                }
+                result.rsiData.push({ idx: i, rsi: rsiArr[i], ma: rMA, upper: upper, lower: lower, signal: signal });
+            }
+
+            // --- K-MEANS ADAPTIVE SUPERTREND ---
+            let stArray = new Array(data.length).fill(0);
+            let dirArray = new Array(data.length).fill(1);
+            let trainPeriod = 100, factor = 2.5;
+            let upperBand = 0, lowerBand = 0;
+
+            for(let i = trainPeriod; i < data.length; i++) {
+                let windowATR = atrArr.slice(i - trainPeriod + 1, i + 1);
+                let maxA = Math.max(...windowATR), minA = Math.min(...windowATR);
+                
+                let cH = minA + (maxA - minA) * 0.75;
+                let cM = minA + (maxA - minA) * 0.50;
+                let cL = minA + (maxA - minA) * 0.25;
+
+                for(let iter=0; iter<5; iter++) {
+                    let sH=0, cnH=0, sM=0, cnM=0, sL=0, cnL=0;
+                    for(let a=0; a<windowATR.length; a++) {
+                        let val = windowATR[a];
+                        let dH = Math.abs(val - cH), dM = Math.abs(val - cM), dL = Math.abs(val - cL);
+                        if(dH <= dM && dH <= dL) { sH+=val; cnH++; } else if(dM <= dH && dM <= dL) { sM+=val; cnM++; } else { sL+=val; cnL++; }
+                    }
+                    let nH = cnH ? sH/cnH : cH, nM = cnM ? sM/cnM : cM, nL = cnL ? sL/cnL : cL;
+                    if(nH === cH && nM === cM && nL === cL) break;
+                    cH = nH; cM = nM; cL = nL;
+                }
+
+                let currAtr = atrArr[i];
+                let dH = Math.abs(currAtr - cH), dM = Math.abs(currAtr - cM), dL = Math.abs(currAtr - cL);
+                let assignedCentroid = (dH <= dM && dH <= dL) ? cH : ((dM <= dH && dM <= dL) ? cM : cL);
+
+                let hl = hl2Arr[i];
+                let currUpper = hl + (factor * assignedCentroid);
+                let currLower = hl - (factor * assignedCentroid);
+                
+                let prevLower = stArray[i-1] ? lowerBand : 0;
+                let prevUpper = stArray[i-1] ? upperBand : 0;
+                let prevDir = dirArray[i-1] || 1;
+                let prevST = stArray[i-1] || 0;
+
+                lowerBand = (prevLower === 0 || currLower > prevLower || data[i-1].close < prevLower) ? currLower : prevLower;
+                upperBand = (prevUpper === 0 || currUpper < prevUpper || data[i-1].close > prevUpper) ? currUpper : prevUpper;
+
+                let direction = prevDir;
+                if (prevST === prevUpper && data[i].close > upperBand) direction = 1;
+                else if (prevST === prevLower && data[i].close < lowerBand) direction = -1;
+                
+                dirArray[i] = direction;
+                stArray[i] = direction === 1 ? lowerBand : upperBand;
+            }
+            result.superTrend = stArray; result.stDir = dirArray;
+
+            // --- ZIGZAG & S/R ZONES (Ultra-Fast Deviation 1) ---
+            let swings =[];
+            let startIndex = Math.max(0, data.length - 150);
+            for(let i = startIndex + 2; i < lastIdx - 1; i++) {
+                let isHigh = true, isLow = true;
+                for(let j = 1; j <= 1; j++) { 
+                    if(data[i].high <= data[i-j].high || data[i].high <= data[i+j].high) isHigh = false;
+                    if(data[i].low >= data[i-j].low || data[i].low >= data[i+j].low) isLow = false;
+                }
+                if(isHigh) swings.push({idx: i, price: data[i].high, type: 'high'});
+                if(isLow) swings.push({idx: i, price: data[i].low, type: 'low'});
+            }
+            
+            let highs = swings.filter(s => s.type === 'high');
+            let lows = swings.filter(s => s.type === 'low');
+            result.resistance = highs.length > 0 ? highs[highs.length - 1].price : null;
+            result.support = lows.length > 0 ? lows[lows.length - 1].price : null;
+            result.swings = swings;
+
+            let bullishBreakout = false, bearishBreakout = false, atSupport = false, atResistance = false;
+            let currentATR = atrArr[lastIdx];
+            if (result.resistance && result.support) {
+                let cBody = Math.abs(data[lastIdx].open - data[lastIdx].close);
+                let zone = currentATR * 0.8;
+                
+                if (Math.abs(result.resistance - data[lastIdx].close) < zone) atResistance = true;
+                if (Math.abs(data[lastIdx].close - result.support) < zone) atSupport = true;
+
+                if (data[lastIdx].open < result.resistance && data[lastIdx].close > result.resistance && cBody > (currentATR * 0.5)) bullishBreakout = true;
+                if (data[lastIdx].open > result.support && data[lastIdx].close < result.support && cBody > (currentATR * 0.5)) bearishBreakout = true;
+            }
+
+            // --- HISTORICAL SNIPER MARKS (Engulfing only) ---
+            for(let i = 15; i <= lastIdx; i++) {
+                let c = data[i], p1 = data[i-1];
+                let cBody = Math.abs(c.close - c.open);
+                let isStable = (cBody / trArr[i]) > 0.60; 
+
+                let bullEngulf = p1.close < p1.open && c.close > c.open && c.close > p1.open && c.open < p1.close;
+                let bearEngulf = p1.close > p1.open && c.close < c.open && c.close < p1.open && c.open > p1.close;
+
+                if (bullEngulf && isStable && rsiArr[i] < 50 && c.close < data[i-5].close) result.sniperSignals.push({idx: i, type: 'buy', price: c.low});
+                if (bearEngulf && isStable && rsiArr[i] > 50 && c.close > data[i-5].close) result.sniperSignals.push({idx: i, type: 'sell', price: c.high});
+            }
+
+            // ========================================================
+            // 🧠 LIVE PROBABILITY CONFLUENCE & RISK DIAGNOSTICS
+            // ========================================================
+            let bullishFactors =[];
+            let bearishFactors =[];
+            let scoreUp = 0, scoreDown = 0;
+            let currentDir = dirArray[lastIdx];
+            let currentRsi = rsiArr[lastIdx];
+
+            if (currentDir === 1) { bullishFactors.push("Macro Trend UP (SuperTrend)"); scoreUp += 15; }
+            else { bearishFactors.push("Macro Trend DOWN (SuperTrend)"); scoreDown += 15; }
+
+            if (data[lastIdx].close > ema9Arr[lastIdx]) { bullishFactors.push("Short-term Momentum UP (Above EMA)"); scoreUp += 10; }
+            else { bearishFactors.push("Short-term Momentum DOWN (Below EMA)"); scoreDown += 10; }
+
+            if (bullishBreakout) { bullishFactors.push("🚀 Resistance Breakout Detected"); scoreUp += 30; }
+            else if (atResistance) { bearishFactors.push("⚠️ Rejection near Resistance Zone"); scoreDown += 25; }
+
+            if (bearishBreakout) { bearishFactors.push("💥 Support Breakout Detected"); scoreDown += 30; }
+            else if (atSupport) { bullishFactors.push("🛡️ Bounce from Support Zone"); scoreUp += 25; }
+
+            if (currentRsi > 70) bearishFactors.push("RSI Overbought (Reversal Risk)"); 
+            if (currentRsi < 30) bullishFactors.push("RSI Oversold (Bounce Potential)");
+
+            let c1 = data[lastIdx-1], c2 = data[lastIdx-2], c3 = data[lastIdx-3];
+            if (c1 && c2 && c3) {
+                let b2 = Math.abs(c2.close - c2.open);
+                let g1 = c1.close > c1.open, g2 = c2.close > c2.open, g3 = c3.close > c3.open;
+
+                if (!g2 && g1 && c1.close > c2.open && c1.open < c2.close) { bullishFactors.push("Bullish Engulfing Pattern"); scoreUp += 20; }
+                if (g2 && !g1 && c1.close < c2.open && c1.open > c2.close) { bearishFactors.push("Bearish Engulfing Pattern"); scoreDown += 20; }
+
+                if (!g3 && b2 < currentATR*0.3 && g1 && c1.close > (c3.open+c3.close)/2) { bullishFactors.push("Morning Star Reversal"); scoreUp += 25; }
+                if (g3 && b2 < currentATR*0.3 && !g1 && c1.close < (c3.open+c3.close)/2) { bearishFactors.push("Evening Star Reversal"); scoreDown += 25; }
+
+                if (g3 && g2 && g1 && c1.close > c2.high && c2.close > c3.high) { bullishFactors.push("Three White Soldiers"); scoreUp += 20; }
+                if (!g3 && !g2 && !g1 && c1.close < c2.low && c2.close < c3.low) { bearishFactors.push("Three Black Crows"); scoreDown += 20; }
+
+                if (!g2 && g1 && c1.open < c2.low && c1.close > (c2.open+c2.close)/2) { bullishFactors.push("Piercing Line Pattern"); scoreUp += 15; }
+                if (g2 && !g1 && c1.open > c2.high && c1.close < (c2.open+c2.close)/2) { bearishFactors.push("Dark Cloud Cover"); scoreDown += 15; }
+            }
+
+            result.bullishFactors = bullishFactors;
+            result.bearishFactors = bearishFactors;
+
+            // 1. Calculate RAW (Original) Probability
+            let totalScore = scoreUp + scoreDown;
+            let rawUp = 50;
+            if (totalScore !== 0) { rawUp = 50 + ((scoreUp - scoreDown) * 0.6); }
+            rawUp = Math.max(15, Math.min(88, rawUp)); 
+            
+            result.rawProbUp = rawUp;
+            result.rawProbDown = 100 - rawUp;
+
+            // 2. Calculate MULTIPLIED (Exponential) Probability
+            let netScore = scoreUp - scoreDown;
+            let diff = Math.abs(netScore);
+            
+            let addedProb = 49 * (1 - Math.exp(-diff * 0.04));
+
+            if (diff === 0) { 
+                result.probUp = 50; 
+            } else { 
+                result.probUp = (netScore > 0) ? (50 + addedProb) : (50 - addedProb); 
+            }
+
+            result.probUp = Math.max(1, Math.min(99, result.probUp)); 
+            result.probDown = 100 - result.probUp;
+
+            let direction = (result.probUp >= 50) ? 1 : -1;
+            let expectedBody = currentATR * 0.8; 
+            let pOpen = data[lastIdx].close; 
+            
+            let pClose = (result.probUp === 50) ? pOpen : pOpen + (expectedBody * direction * (Math.abs(result.probUp - 50) / 10));
+
+            result.predictedCandle = { 
+                open: pOpen, close: pClose, 
+                high: Math.max(pOpen, pClose) + (currentATR * 0.2), 
+                low: Math.min(pOpen, pClose) - (currentATR * 0.2) 
+            };
+
+            return result;
+        }
+
+        // --- RENDER LOOP ---
+        function animate() {
+            requestAnimationFrame(animate);
+            document.getElementById('live-clock').innerText = new Date().toLocaleTimeString() + " (Local)";
+            if (targetData.length === 0) { drawChart(); return; }
+
+            const chartW = chartBox.clientWidth - 60; const visibleSlots = getVisibleSlots(); const spc = chartW / visibleSlots; 
+
+            if (!isDragging) {
+                let maxPanRight = Math.max(0, (targetData.length - visibleSlots + 2) * spc);
+                if (panX > maxPanRight) panX = lerp(panX, maxPanRight, 0.15);
+                let maxPanLeft = -(10 * spc);
+                if (panX < maxPanLeft) panX = lerp(panX, maxPanLeft, 0.15);
+                if (autoSnapToLive) { panX = lerp(panX, 0, 0.05); if (Math.abs(panX) < 1) { panX = 0; autoSnapToLive = false; } }
+            }
+            slideOffset = lerp(slideOffset, 0, 0.1);
+
+            if (aiAnalysis && aiAnalysis.predictedCandle) {
+                let predicted = aiAnalysis.predictedCandle;
+                if (!animAvgCandle) animAvgCandle = { ...predicted };
+                animAvgCandle.open = lerp(animAvgCandle.open, predicted.open, 0.15);
+                animAvgCandle.close = lerp(animAvgCandle.close, predicted.close, 0.15);
+                animAvgCandle.high = lerp(animAvgCandle.high, predicted.high, 0.15);
+                animAvgCandle.low = lerp(animAvgCandle.low, predicted.low, 0.15);
+            }
+
+            drawChart();
+        }
+
+        function drawChart() {
+            ctx.clearRect(0, 0, chartBox.clientWidth, chartBox.clientHeight);
+            if (targetData.length === 0) return;
+
+            const drawRsiBox = activeIndicators.find(i=>i.type==='rsi') || showAIVision;
+            const chartW = chartBox.clientWidth - 60;
+            const chartH = drawRsiBox ? (chartBox.clientHeight - 30) * 0.75 : chartBox.clientHeight - 30; 
+            const spc = chartW / getVisibleSlots(); 
+            const liveIndex = targetData.length - 1;
+
+            function getX(index) { return chartW - (5 * spc) - ((liveIndex - index) * spc) + panX + slideOffset; }
+
+            let visibleMin = Infinity, visibleMax = -Infinity;
+            targetData.forEach((c, i) => {
+                let x = getX(i); if (x > -50 && x < chartW + 50) { if (c.low < visibleMin) visibleMin = c.low; if (c.high > visibleMax) visibleMax = c.high; }
+            });
+            
+            if (visibleMin === Infinity) { visibleMin = currentMinPrice; visibleMax = currentMaxPrice; } 
+            
+            let padding = (visibleMax - visibleMin) * 0.25; 
+            let targetMinPrice = visibleMin - padding, targetMaxPrice = visibleMax + padding;
+            if (targetMaxPrice - targetMinPrice === 0 || isNaN(targetMaxPrice)) { targetMaxPrice += 0.0001; targetMinPrice -= 0.0001; }
+            if (currentMinPrice === 0) { currentMinPrice = targetMinPrice; currentMaxPrice = targetMaxPrice; }
+            currentMinPrice = lerp(currentMinPrice, targetMinPrice, 0.1); currentMaxPrice = lerp(currentMaxPrice, targetMaxPrice, 0.1);
+
+            function getY(price) { return chartH - (((price - currentMinPrice) / (currentMaxPrice - currentMinPrice)) * chartH); }
+
+            // ==========================================
+            // 🌟 Y-AXIS GRID (Price)
+            // ==========================================
+            ctx.strokeStyle = theme.gridLine; ctx.lineWidth = 1; ctx.fillStyle = theme.textMuted; ctx.font = '11px Arial'; ctx.textAlign = 'left';
+            for(let i = 0; i <= 5; i++) {
+                let y = (chartH / 5) * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(chartW, y); ctx.stroke(); ctx.fillText((currentMaxPrice - ((currentMaxPrice - currentMinPrice) / 5) * i).toFixed(5), chartW + 5, y + 4); 
+            }
+
+            // ==========================================
+            // 🌟 X-AXIS GRID (Time & Vertical Lines)
+            // ==========================================
+            ctx.textAlign = 'center';
+            for(let i = -100; i < targetData.length + 100; i++) {
+                let x = getX(i);
+                if (x >= -20 && x <= chartW) {
+                    // Draw a faint vertical line for EVERY SINGLE CANDLE
+                    ctx.strokeStyle = (i % 5 === 0) ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.015)';
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, chartBox.clientHeight - 30); ctx.stroke();
+
+                    // Print Time text every 5 candles to prevent overlapping
+                    if (i % 5 === 0) {
+                        let d;
+                        if (i >= 0 && i <= liveIndex) {
+                            d = new Date(targetData[i].time);
+                        } else if (i > liveIndex) {
+                            d = new Date(targetData[liveIndex].time);
+                            d.setMinutes(d.getMinutes() + (i - liveIndex));
+                        } else {
+                            d = new Date(targetData[0].time);
+                            d.setMinutes(d.getMinutes() - (0 - i));
+                        }
+                        
+                        let timeStr = d.getHours().toString().padStart(2, '0') + ":" + d.getMinutes().toString().padStart(2, '0');
+                        ctx.fillStyle = theme.textMuted;
+                        ctx.fillText(timeStr, x, chartBox.clientHeight - 10);
+                    }
+                }
+            }
+
+            ctx.save(); ctx.beginPath(); ctx.rect(0, 0, chartW, chartH); ctx.clip();
+
+            activeDrawings.forEach(d => {
+                ctx.strokeStyle = theme.cyan; ctx.lineWidth = 2; ctx.beginPath();
+                if (d.type === 'hline') { let y = getY(d.price); ctx.moveTo(0, y); ctx.lineTo(chartW, y); } 
+                else if (d.type === 'vline') { let x = getX(liveIndex - d.indexOffset); ctx.moveTo(x, 0); ctx.lineTo(x, chartH); }
+                else if (d.type === 'extended' && d.p2) {
+                    let x1 = getX(liveIndex - d.p1.idx), y1 = getY(d.p1.price), x2 = getX(liveIndex - d.p2.idx), y2 = getY(d.p2.price);
+                    if (x1 !== x2) { let m = (y2 - y1) / (x2 - x1); ctx.moveTo(0, y1 + m * (0 - x1)); ctx.lineTo(chartW, y1 + m * (chartW - x1)); }
+                } ctx.stroke();
+            });
+
+            // ==========================================
+            // 🤖 VISUALS: AI S/R, ZIGZAG, EMA, SUPERTREND (ONLY IF X-RAY TOGGLED)
+            // ==========================================
+            if (showAIVision && aiAnalysis) {
+
+                if (aiAnalysis.resistance) {
+                    let rY = getY(aiAnalysis.resistance); ctx.fillStyle = 'rgba(224, 41, 74, 0.1)'; ctx.fillRect(0, rY - 10, chartW, 20);
+                    ctx.strokeStyle = theme.bearish; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(0, rY); ctx.lineTo(chartW, rY); ctx.stroke();
+                    ctx.fillStyle = theme.bearish; ctx.fillText("AI RESISTANCE", 10, rY - 12);
+                }
+                if (aiAnalysis.support) {
+                    let sY = getY(aiAnalysis.support); ctx.fillStyle = 'rgba(46, 189, 133, 0.1)'; ctx.fillRect(0, sY - 10, chartW, 20);
+                    ctx.strokeStyle = theme.bullish; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(0, sY); ctx.lineTo(chartW, sY); ctx.stroke();
+                    ctx.fillStyle = theme.bullish; ctx.fillText("AI SUPPORT", 10, sY - 12);
+                }
+                ctx.setLineDash([]);
+
+                if (aiAnalysis.swings && aiAnalysis.swings.length > 0) {
+                    ctx.strokeStyle = 'rgba(230, 126, 34, 0.6)'; ctx.lineWidth = 1.5; ctx.beginPath();
+                    ctx.moveTo(getX(aiAnalysis.swings[0].idx), getY(aiAnalysis.swings[0].price));
+                    for(let i=1; i<aiAnalysis.swings.length; i++) ctx.lineTo(getX(aiAnalysis.swings[i].idx), getY(aiAnalysis.swings[i].price));
+                    ctx.lineTo(getX(liveIndex), getY(targetData[liveIndex].close));
+                    ctx.stroke();
+                }
+
+                if (aiAnalysis.ema9) {
+                    ctx.strokeStyle = theme.cyan; ctx.lineWidth = 1.5; ctx.beginPath();
+                    let startDraw = false;
+                    for(let i = 1; i <= liveIndex; i++) {
+                        let x = getX(i), y = getY(aiAnalysis.ema9[i]);
+                        if (x < -50 || x > chartW + 50) continue;
+                        if (!startDraw) { ctx.moveTo(x, y); startDraw = true; } else { ctx.lineTo(x, y); }
+                    }
+                    ctx.stroke();
+                }
+
+                for(let i=100; i<=liveIndex; i++) {
+                    let x1 = getX(i-1), y1 = getY(aiAnalysis.superTrend[i-1]);
+                    let x2 = getX(i), y2 = getY(aiAnalysis.superTrend[i]);
+                    let dir = aiAnalysis.stDir[i];
+                    if (x2 < -50 || x1 > chartW + 50) continue;
+
+                    ctx.strokeStyle = dir === 1 ? theme.bullish : theme.bearish;
+                    ctx.lineWidth = 2; ctx.beginPath();
+                    if (dir === aiAnalysis.stDir[i-1]) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); } 
+                    else {
+                        ctx.moveTo(x2 - (spc/2), y2); ctx.lineTo(x2, y2); ctx.stroke();
+                        ctx.fillStyle = dir === 1 ? theme.bullish : theme.bearish;
+                        ctx.fillText(dir === 1 ? '▲ TREND' : '▼ TREND', x2, dir === 1 ? y2 + 15 : y2 - 10);
+                    }
+                }
+
+                ctx.font = 'bold 10px Arial'; ctx.textAlign = 'center';
+                aiAnalysis.sniperSignals.forEach(sig => {
+                    let x = getX(sig.idx);
+                    if (x > -50 && x < chartW + 50) {
+                        ctx.fillStyle = sig.type === 'buy' ? theme.bullish : theme.bearish;
+                        let y = sig.type === 'buy' ? getY(sig.price) + 15 : getY(sig.price) - 5;
+                        ctx.fillText(sig.type === 'buy' ? '🟢 BUY' : '🔴 SELL', x, y);
+                    }
+                });
+            }
+
+            // CANDLES (Main Chart)
+            const bodyW = spc * 0.6; let areaPts =[];
+            function drawC(c, i) {
+                if (!c) return; const x = getX(i); if (x < -50 || x > chartW + 50) return;
+                let isPrediction = (i === liveIndex + 1);
+
+                if (chartType === 'candle') {
+                    const col = c.close >= c.open ? theme.bullish : theme.bearish; 
+                    if (isPrediction) { ctx.globalAlpha = 0.4; ctx.setLineDash([2, 2]); } else { ctx.globalAlpha = 1.0; ctx.setLineDash([]); }
+                    
+                    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.5; 
+                    ctx.beginPath(); ctx.moveTo(x, getY(c.high)); ctx.lineTo(x, getY(c.low)); ctx.stroke();
+                    ctx.setLineDash([]); ctx.fillRect(x - bodyW/2, Math.min(getY(c.open), getY(c.close)), bodyW, Math.max(1, Math.abs(getY(c.open) - getY(c.close))));
+                    
+                    if (isPrediction) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.strokeRect(x - bodyW/2, Math.min(getY(c.open), getY(c.close)), bodyW, Math.max(1, Math.abs(getY(c.open) - getY(c.close)))); }
+                    ctx.globalAlpha = 1.0; 
+                } else { areaPts.push({x: x, y: getY(c.close), isPrediction: isPrediction}); }
+            }
+
+            targetData.forEach((c, i) => drawC(c, i)); 
+            
+            // 💡 ⚠️ ALWAYS DRAW PREDICTION GHOST CANDLE & PERCENTAGE WARNINGS ⚠️ 💡
+            if (aiAnalysis && animAvgCandle) {
+                drawC(animAvgCandle, liveIndex + 1);
+
+                let px = getX(liveIndex + 1); 
+                let yHigh = getY(Math.max(animAvgCandle.high, animAvgCandle.low));
+                let yLow = getY(Math.min(animAvgCandle.high, animAvgCandle.low));
+                let py = yHigh - 15;
+
+                let displayProbUp = showAIVision ? aiAnalysis.rawProbUp : aiAnalysis.probUp;
+                let displayProbDown = showAIVision ? aiAnalysis.rawProbDown : aiAnalysis.probDown;
+
+                let isUp = displayProbUp >= 50; 
+                let pct = isUp ? displayProbUp : displayProbDown;
+                
+                let mainTxt = `${pct.toFixed(0)}% ${isUp ? 'CALL' : 'PUT'}`;
+                let isWarning = false;
+                
+                // ⚠️ 70% THRESHOLD WARNING
+                if (pct < 70) {
+                    mainTxt = `⚠️ ${pct.toFixed(0)}% ${isUp ? 'CALL' : 'PUT'} (RISKY)`;
+                    isWarning = true;
+                }
+
+                if (py < 40) { py = yLow + 35; }
+
+                ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial'; 
+                let w1 = ctx.measureText(mainTxt).width; let boxW = w1 + 12;
+
+                ctx.fillStyle = theme.panelAlpha; ctx.fillRect(px - (boxW/2), py - 18, boxW, 20);
+                
+                ctx.font = 'bold 12px Arial';
+                if (isWarning) {
+                    ctx.fillStyle = theme.warning; 
+                } else {
+                    ctx.fillStyle = isUp ? theme.bullish : theme.bearish; 
+                }
+                ctx.fillText(mainTxt, px, py - 4);
+            }
+            ctx.restore();
+
+            // 💡 AI DIAGNOSTICS PANEL (ONLY WHEN X-RAY TOGGLED ON) 💡
+            if (showAIVision && aiAnalysis) {
+                let panelX = 15; let panelY = 40; let panelW = window.innerWidth < 600 ? 210 : 250;
+                
+                let isUp = aiAnalysis.rawProbUp >= 50;
+                let pct = isUp ? aiAnalysis.rawProbUp : aiAnalysis.rawProbDown;
+                
+                let title = "";
+                let titleColor = "";
+                
+                // ⚠️ 70% RAW PROBABILITY THRESHOLD WARNING
+                if (pct < 70) {
+                    title = `⚠️ RAW PREDICTION: ${isUp ? 'CALL' : 'PUT'} (RISKY)`;
+                    titleColor = theme.warning;
+                } else {
+                    title = isUp ? `📈 RAW PREDICTION: CALL` : `📉 RAW PREDICTION: PUT`;
+                    titleColor = isUp ? theme.bullish : theme.bearish;
+                }
+
+                let pros = isUp ? aiAnalysis.bullishFactors : aiAnalysis.bearishFactors;
+                let cons = isUp ? aiAnalysis.bearishFactors : aiAnalysis.bullishFactors;
+
+                let panelH = 35 + (pros.length === 0 ? 15 : pros.length * 15) + 25 + (cons.length === 0 ? 15 : cons.length * 15) + 15;
+
+                ctx.fillStyle = theme.panelAlpha;
+                ctx.strokeStyle = titleColor;
+                ctx.lineWidth = 1.5; ctx.beginPath();
+                ctx.roundRect(panelX, panelY, panelW, panelH, 6);
+                ctx.fill(); ctx.stroke();
+
+                ctx.font = 'bold 12px Arial'; ctx.fillStyle = theme.textMain; ctx.textAlign = 'left';
+                ctx.fillText(title, panelX + 10, panelY + 20);
+
+                let curY = panelY + 40;
+                ctx.font = 'bold 10px Arial'; ctx.fillStyle = theme.bullish;
+                ctx.fillText("✔️ CONFIRMING FACTORS:", panelX + 10, curY);
+                curY += 15; ctx.font = '10px Arial';
+                
+                if (pros.length === 0) { ctx.fillStyle = theme.textMuted; ctx.fillText("- No strong confirmations", panelX + 10, curY); curY += 15; }
+                else { pros.forEach(p => { ctx.fillStyle = theme.textMain; ctx.fillText("• " + p, panelX + 10, curY); curY += 15; }); }
+
+                curY += 5;
+                ctx.font = 'bold 10px Arial'; ctx.fillStyle = theme.bearish;
+                ctx.fillText("⚠️ RISK FACTORS (Could go wrong):", panelX + 10, curY);
+                curY += 15; ctx.font = '10px Arial';
+                
+                if (cons.length === 0) { ctx.fillStyle = theme.textMuted; ctx.fillText("- Clear Path / No major risks", panelX + 10, curY); curY += 15; }
+                else { cons.forEach(c => { ctx.fillStyle = theme.textMain; ctx.fillText("• " + c, panelX + 10, curY); curY += 15; }); }
+            }
+
+            // 🚀 RSI BOTTOM WINDOW
+            if (drawRsiBox) {
+                const rH = chartBox.clientHeight - chartH - 30, rY = chartH;
+                ctx.fillStyle = theme.bgPanel; ctx.fillRect(0, rY, chartW, rH);
+                ctx.strokeStyle = 'var(--border-color)'; ctx.beginPath(); ctx.moveTo(0, rY); ctx.lineTo(chartBox.clientWidth, rY); ctx.stroke();
+
+                function rYPos(val) { return rY + rH - ((val / 100) * rH); }
+                ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.setLineDash([3,3]);
+                ctx.beginPath(); ctx.moveTo(0, rYPos(70)); ctx.lineTo(chartW, rYPos(70)); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, rYPos(30)); ctx.lineTo(chartW, rYPos(30)); ctx.stroke(); ctx.setLineDash([]);
+                ctx.fillStyle = theme.textMuted; ctx.fillText("70", chartW+5, rYPos(70)+4); ctx.fillText("30", chartW+5, rYPos(30)+4);
+
+                ctx.save(); ctx.beginPath(); ctx.rect(0, rY, chartW, rH); ctx.clip();
+
+                if (showAIVision && aiAnalysis && aiAnalysis.rsiData) {
+                    let rsiPts =[], maPts =[], upPts =[], dnPts =[];
+                    
+                    aiAnalysis.rsiData.forEach(d => {
+                        let x = getX(d.idx);
+                        if (x < -50 || x > chartW + 50) return;
+                        rsiPts.push({x: x, y: rYPos(d.rsi), signal: d.signal});
+                        maPts.push({x: x, y: rYPos(d.ma)});
+                        upPts.push({x: x, y: rYPos(d.upper)});
+                        dnPts.push({x: x, y: rYPos(d.lower)});
+                    });
+
+                    if (rsiPts.length > 0) {
+                        ctx.strokeStyle = 'rgba(46, 189, 133, 0.8)'; ctx.setLineDash([4, 4]); ctx.beginPath();
+                        dnPts.forEach((p, i) => i===0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+
+                        ctx.strokeStyle = 'rgba(224, 41, 74, 0.8)'; ctx.beginPath();
+                        upPts.forEach((p, i) => i===0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+
+                        ctx.strokeStyle = 'rgba(123, 139, 158, 0.5)'; ctx.beginPath();
+                        maPts.forEach((p, i) => i===0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+
+                        ctx.strokeStyle = theme.cyan; ctx.lineWidth = 1.5; ctx.setLineDash([]); ctx.beginPath();
+                        rsiPts.forEach((p, i) => i===0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+
+                        ctx.font = 'bold 16px Arial'; ctx.textAlign = 'center';
+                        rsiPts.forEach(p => {
+                            if (p.signal === 'buy') { ctx.fillStyle = theme.bullish; ctx.fillText('⬆', p.x, p.y + 18); } 
+                            else if (p.signal === 'sell') { ctx.fillStyle = theme.bearish; ctx.fillText('⬇', p.x, p.y - 6); }
+                        });
+                    }
+                } else if (activeIndicators.find(i=>i.type==='rsi')) {
+                    let rsiInd = activeIndicators.find(i=>i.type==='rsi');
+                    let g=0, l=0, rPts=[];
+                    for(let i=1; i<targetData.length; i++) {
+                        let ch = targetData[i].close - targetData[i-1].close;
+                        if (i <= rsiInd.period) {
+                            if(ch>0) g+=ch; else l-=ch;
+                            if(i===rsiInd.period) rPts.push({x:getX(i), y:rYPos(100-(100/(1+((g/rsiInd.period)/(l/rsiInd.period))))) });
+                            continue;
+                        }
+                        g = ((g*13)+(ch>0?ch:0))/14; l = ((l*13)+(ch<0?-ch:0))/14;
+                        rPts.push({x:getX(i), y:rYPos(100-(100/(1+(l===0?100:g/l))))});
+                    }
+                    if (rPts.length>0) {
+                        ctx.beginPath(); ctx.moveTo(rPts[0].x, rPts[0].y);
+                        for(let i=1; i<rPts.length; i++) ctx.lineTo(rPts[i].x, rPts[i].y);
+                        ctx.strokeStyle = theme.cyan; ctx.lineWidth = 1.5; ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+        }
+
+        renderTabs(); showCategory('Forex'); fetchInterval = setInterval(() => fetchChartData(activeMarket), 1000); fetchChartData(activeMarket);
+        animate();
+    </script>
+</body>
+</html>

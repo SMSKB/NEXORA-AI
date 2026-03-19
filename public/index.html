@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora AI | BD Traders Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #0b0f14; --bg-card: #121820; --brand-orange: #e67e22;    
+            --brand-green: #2ebd85; --text-white: #ffffff; --text-muted: #8b949e;
+            --glow-green: rgba(46, 189, 133, 0.4); --glow-orange: rgba(230, 126, 34, 0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        body { background: var(--bg-deep); color: var(--text-white); overflow-x: hidden; scroll-behavior: smooth; }
+
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; background: rgba(11, 15, 20, 0.98); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 2px solid var(--brand-orange); }
+        .logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-wrap img { width: 40px; height: 40px; border-radius: 4px; object-fit: contain; }
+        .logo-txt .m { color: #fff; font-weight: 900; font-size: 20px; letter-spacing: 1px; display: block; line-height: 1; }
+        .logo-txt .m span { color: var(--brand-orange); }
+        .logo-txt .s { color: var(--text-muted); font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-btns { display: flex; gap: 15px; }
+
+        .btn { padding: 12px 25px; border-radius: 6px; font-weight: 800; border: none; cursor: pointer; transition: 0.3s; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; text-align: center; display: inline-block; }
+        .btn-p { background: var(--brand-orange); color: #fff; box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3); }
+        .btn-p:hover { transform: translateY(-3px); filter: brightness(1.1); }
+        .btn-s { background: transparent; border: 1px solid var(--brand-green); color: var(--brand-green); }
+        .btn-s:hover { background: var(--brand-green); color: #000; box-shadow: 0 0 20px var(--glow-green); }
+
+        .hero { display: flex; justify-content: space-between; align-items: center; padding: 180px 8% 80px; min-height: 80vh; gap: 40px; }
+        .hero-info { max-width: 600px; }
+        .hero-info h1 { font-size: 60px; line-height: 1.1; font-weight: 900; margin-bottom: 25px; text-transform: uppercase; }
+        .hero-info h1 span { color: var(--brand-orange); }
+        .hero-info p { font-size: 19px; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6; }
+
+        .viz-container { flex: 1; display: flex; justify-content: center; align-items: center; width: 100%; }
+        .viz-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; width: 100%; max-width: 450px; padding: 50px 30px; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .chart-area { height: 180px; border-left: 2px solid #333; border-bottom: 2px solid #333; display: flex; align-items: flex-end; gap: 15px; padding: 0 140px 10px 15px; position: relative; }
+        .bar { width: 35px; border-radius: 2px; animation: analyze 2s infinite ease-in-out; }
+        .b1 { background: var(--brand-green); height: 85%; animation-delay: 0.1s; }
+        .b2 { background: var(--brand-orange); height: 60%; animation-delay: 0.3s; }
+        .b3 { background: var(--brand-green); height: 75%; animation-delay: 0.5s; }
+        .b4 { background: var(--brand-orange); height: 45%; animation-delay: 0.7s; }
+        @keyframes analyze { 0%, 100% { transform: scaleY(1); opacity: 0.8; } 50% { transform: scaleY(1.08); opacity: 1; filter: brightness(1.2); } }
+        .viz-text { position: absolute; right: 10px; bottom: 35%; color: var(--brand-green); font-size: 28px; font-weight: 900; text-shadow: 0 0 20px var(--glow-green); font-family: 'Arial Black', sans-serif; }
+
+        .product-showcase { padding: 0 8% 100px; display: flex; justify-content: center; align-items: center; position: relative; z-index: 10; }
+        .showcase-wrapper { max-width: 1200px; width: 100%; position: relative; }
+        .showcase-img { width: 100%; height: auto; border-radius: 16px; border: 2px solid rgba(255,255,255,0.05); box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 0 0 50px rgba(46, 189, 133, 0.15); display: block; transition: 0.4s ease; }
+        .showcase-img:hover { transform: translateY(-5px); box-shadow: 0 35px 65px -12px rgba(0, 0, 0, 1), 0 0 60px rgba(46, 189, 133, 0.25); border-color: rgba(46, 189, 133, 0.3); }
+
+        .features { padding: 40px 8% 80px; text-align: center; }
+        .features h2 { font-size: 36px; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 1px; }
+        .features h2 span { color: var(--brand-orange); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; text-align: left; width: 100%; }
+        .f-card { background: var(--bg-card); padding: 40px; border-radius: 8px; border-left: 4px solid var(--brand-orange); }
+        .f-card i { color: var(--brand-green); font-size: 28px; margin-bottom: 20px; }
+        .f-card h3 { margin-bottom: 12px; font-size: 20px; text-transform: uppercase; }
+        .f-card p { color: var(--text-muted); font-size: 15px; line-height: 1.5; }
+
+        .pricing { padding: 100px 8%; text-align: center; background: #080a0d; }
+        .pricing-header h2 { font-size: 36px; margin-bottom: 15px; }
+        .pricing-header p { color: var(--text-muted); margin-bottom: 60px; font-size: 16px; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; align-items: center; justify-content: center; max-width: 1100px; margin: 0 auto; }
+        .price-card { background: #11151a; border-radius: 12px; padding: 40px 30px; text-align: left; position: relative; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; max-width: 350px; width: 100%; margin: 0 auto; }
+        .price-card.monthly { border-top: 3px solid #9b59b6; background: linear-gradient(180deg, rgba(155, 89, 182, 0.1) 0%, rgba(17, 21, 26, 0) 100%); }
+        .price-card.semi { border-top: 3px solid #3498db; background: linear-gradient(180deg, rgba(52, 152, 219, 0.1) 0%, rgba(17, 21, 26, 0) 100%); }
+        .price-card.lifetime { border-top: 3px solid var(--brand-green); background: linear-gradient(180deg, rgba(46, 189, 133, 0.1) 0%, rgba(17, 21, 26, 0) 100%); transform: scale(1.05); box-shadow: 0 10px 40px rgba(0,0,0,0.4); z-index: 2; }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px; }
+        .card-top h3 { font-size: 20px; font-weight: 600; }
+        .card-top .price { font-size: 24px; font-weight: bold; }
+        .price-card p.desc { font-size: 13px; color: var(--text-muted); margin-bottom: 25px; min-height: 40px; }
+        .price-card .btn-sub { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-bottom: 30px; }
+        .price-card .btn-sub:hover { background: rgba(255,255,255,0.1); }
+        .price-card.lifetime .btn-sub { background: var(--brand-green); color: #000; border: none; }
+        .price-card.lifetime .btn-sub:hover { box-shadow: 0 0 15px var(--glow-green); }
+        .features-list { list-style: none; }
+        .features-list li { margin-bottom: 15px; font-size: 14px; display: flex; align-items: flex-start; gap: 10px; color: #ccc; }
+        .features-list i { color: #fff; font-size: 12px; margin-top: 4px; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center; }
+        .login-box { background: var(--bg-card); padding: 50px; border-radius: 8px; width: 100%; max-width: 400px; border: 2px solid var(--brand-orange); text-align: center; }
+        .input-g { margin-bottom: 25px; text-align: left; }
+        .input-g label { font-size: 11px; color: var(--brand-orange); text-transform: uppercase; font-weight: bold; margin-bottom: 8px; display: block; }
+        .input-g input { width: 100%; padding: 14px; background: #080b0f; border: 1px solid #222; border-radius: 4px; color: #fff; outline: none; }
+        .input-g input:focus { border-color: var(--brand-green); }
+
+        footer { display: flex; flex-direction: column; align-items: center; padding: 60px 8% 40px; text-align: center; border-top: 1px solid #1c2128; background: #080a0d; }
+        .footer-logo { width: 80px; height: 80px; object-fit: cover; border-radius: 16px; border: 2px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8), 0 0 15px rgba(230, 126, 34, 0.2); margin-bottom: 20px; transition: 0.3s ease; }
+        .footer-logo:hover { transform: translateY(-5px); border-color: var(--brand-orange); box-shadow: 0 15px 30px rgba(0, 0, 0, 1), 0 0 25px rgba(230, 126, 34, 0.4); }
+        .footer-text { color: var(--text-muted); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* =========================================
+           MOBILE RESPONSIVENESS FIXES
+           ========================================= */
+        @media (max-width: 968px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 140px; min-height: auto; margin-bottom: 40px; }
+            .hero-info h1 { font-size: 42px; }
+            .product-showcase { padding: 0 5% 60px; }
+            .pricing-grid { grid-template-columns: 1fr; gap: 40px; }
+            .price-card.lifetime { transform: scale(1); }
+            .nav-btns { display: flex; flex-direction: column; gap: 5px; }
+            .btn { padding: 10px 15px; font-size: 11px; }
+        }
+
+        @media (max-width: 500px) {
+            .viz-card { padding: 30px 15px; }
+            .chart-area { padding: 0 90px 10px 10px; height: 140px; gap: 8px; }
+            .bar { width: 25px; }
+            .viz-text { font-size: 18px; right: 5px; bottom: 35%; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="logo-wrap">
+        <img src="nexora.png" alt="Nexora Logo">
+        <div class="logo-txt">
+            <span class="m">NEXORA <span>AI</span></span>
+            <span class="s">BD Traders Hub</span>
+        </div>
+    </a>
+    <div class="nav-btns">
+        <a href="#pricing" class="btn btn-p">Subscription</a>
+        <!-- CHANGED: "Client Login" to "Login" -->
+        <button class="btn btn-s" onclick="toggleModal()">Login</button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-info">
+        <h1>Predict the <span>Next Move</span> With Stealth</h1>
+        <p>Unlock the high-probability algorithm developed by BD Traders Hub. Analyze market confluence and secure sniper entries in Forex and OTC markets.</p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: flex-start;">
+            <a href="#pricing" class="btn btn-p">Claim Access Now</a>
+            <!-- CHANGED: "Access Dashboard" to "Access Ai" -->
+            <button class="btn btn-s" onclick="toggleModal()">Access Ai</button>
+        </div>
+    </div>
+
+    <div class="viz-container">
+        <div class="viz-card">
+            <div class="chart-area">
+                <div class="bar b1"></div>
+                <div class="bar b2"></div>
+                <div class="bar b3"></div>
+                <div class="bar b4"></div>
+                <div class="viz-text">92% CALL</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCT SHOWCASE (SCREENSHOT) -->
+<section class="product-showcase">
+    <div class="showcase-wrapper">
+        <img src="screenshot.png" alt="Nexora AI Trading Interface" class="showcase-img">
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+    <h2>Why <span>NEXORA AI</span> ?</h2>
+    <div class="features-grid">
+        <div class="f-card">
+            <i class="fas fa-crosshairs"></i>
+            <h3>Sniper Precision</h3>
+            <p>Advanced diagnostic tools that identify high-volume liquidity zones for perfect entries.</p>
+        </div>
+        <div class="f-card">
+            <i class="fas fa-project-diagram"></i>
+            <h3>Multi-Confluence</h3>
+            <p>Nexora processes price action, trend strength, and volume data to give you a clear direction.</p>
+        </div>
+        <div class="f-card">
+            <i class="fas fa-user-secret"></i>
+            <h3>Stealth Execution</h3>
+            <p>Optimized for the modern trader. No lagging, just pure real-time data analysis.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SUBSCRIPTION PRICING SECTION -->
+<section id="pricing" class="pricing">
+    <div class="pricing-header">
+        <h2>Our Pricing Plan</h2>
+        <p>Unlock elite market diagnostics. Choose the license that fits your trading goals.</p>
+    </div>
+
+    <div class="pricing-grid">
+        <!-- PLAN 1 -->
+        <div class="price-card monthly">
+            <div class="card-top">
+                <h3>Monthly</h3>
+                <div class="price">$19</div>
+            </div>
+            <p class="desc">Built for traders looking to test the algorithm short-term.</p>
+            <button class="btn-sub" onclick="window.open('https://t.me/bdtradershubofficial','_blank')">Get Started</button>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Includes</p>
+            <ul class="features-list">
+                <li><i class="fas fa-check"></i> 1 Month Access</li>
+                <li><i class="fas fa-check"></i> Next Candle Prediction</li>
+                <li><i class="fas fa-check"></i> Full AI Indicator Access</li>
+                <li><i class="fas fa-check"></i> Global Asset Support</li>
+            </ul>
+        </div>
+
+        <!-- PLAN 2: LIFETIME -->
+        <div class="price-card lifetime">
+            <div class="card-top">
+                <h3>Lifetime</h3>
+                <div class="price">$99</div>
+            </div>
+            <p class="desc">Ultimate value. One-time payment for perpetual access and VIP benefits.</p>
+            <button class="btn-sub" onclick="window.open('https://t.me/bdtradershubofficial','_blank')">Get Started</button>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Includes</p>
+            <ul class="features-list">
+                <li><i class="fas fa-check"></i> Lifetime Access (No Renewals)</li>
+                <li><i class="fas fa-check"></i> Next Candle Prediction</li>
+                <li><i class="fas fa-check"></i> VIP Community Access</li>
+                <li><i class="fas fa-check" style="color: var(--brand-orange);"></i> + Full Trading Course</li>
+            </ul>
+        </div>
+
+        <!-- PLAN 3 -->
+        <div class="price-card semi">
+            <div class="card-top">
+                <h3>Semi-Annual</h3>
+                <div class="price">$59</div>
+            </div>
+            <p class="desc">Perfect for committed traders looking for a balanced timeline.</p>
+            <button class="btn-sub" onclick="window.open('https://t.me/bdtradershubofficial','_blank')">Get Started</button>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Includes</p>
+            <ul class="features-list">
+                <li><i class="fas fa-check"></i> 6 Months Access</li>
+                <li><i class="fas fa-check"></i> Next Candle Prediction</li>
+                <li><i class="fas fa-check"></i> Full AI Indicator Access</li>
+                <li><i class="fas fa-check"></i> Global Asset Support</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- LOGIN MODAL WITH BACKEND CONNECTION SCRIPT -->
+<div class="modal" id="loginModal">
+    <div class="login-box">
+        <img src="nexora.png" style="width: 70px; margin-bottom: 20px;">
+        <!-- CHANGED: "SECURE LOGIN" to "WELCOME BACK" -->
+        <h2 style="margin-bottom: 30px; letter-spacing: 2px;">WELCOME BACK</h2>
+        <form onsubmit="handleLogin(event)">
+            <div class="input-g">
+                <!-- CHANGED: "Admin Registered User" to "User" -->
+                <label>User</label>
+                <input type="text" id="login-user" placeholder="user1" required>
+            </div>
+            <div class="input-g">
+                <!-- CHANGED: "Encrypted License Key" to "License Key" -->
+                <label>License Key</label>
+                <input type="password" id="login-pass" placeholder="••••••••••••" required>
+            </div>
+            <button type="submit" id="btn-login-submit" class="btn btn-p" style="width: 100%; margin-top: 10px;">Connect to Network</button>
+            <p id="login-error" style="color: var(--down-color, #e0294a); font-size: 12px; margin-top: 10px; display: none;">Invalid User or Password</p>
+            <p style="margin-top: 25px; font-size: 11px; color: var(--text-muted);">
+                Need a Key? <a href="#pricing" onclick="toggleModal()" style="color: var(--brand-orange); text-decoration: none; font-weight: bold;">View Subscriptions</a>
+            </p>
+            <button type="button" onclick="toggleModal()" style="margin-top: 20px; background: none; border: none; color: #444; cursor: pointer; font-weight: bold;">[ TERMINATE SESSION ]</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <a href="https://t.me/bdtradershubofficial" target="_blank">
+        <img src="logo.png" alt="BD Traders Hub Logo" class="footer-logo">
+    </a>
+    <p class="footer-text">© 2026 NEXORA AI | POWERED BY BD TRADERS HUB OFFICIAL</p>
+</footer>
+
+<script>
+    function toggleModal() {
+        const m = document.getElementById('loginModal');
+        m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+        document.getElementById('login-error').style.display = 'none'; // reset error
+    }
+
+    window.onclick = function(e) {
+        if (e.target == document.getElementById('loginModal')) toggleModal();
+    }
+
+    // THE SECURE LOGIN FETCH FUNCTION
+    async function handleLogin(e) {
+        e.preventDefault();
+        const user = document.getElementById('login-user').value;
+        const pass = document.getElementById('login-pass').value;
+        const btn = document.getElementById('btn-login-submit');
+        const errorText = document.getElementById('login-error');
+        
+        btn.innerText = "Authenticating...";
+        errorText.style.display = 'none';
+
+        try {
+            // Send credentials to our secure Node.js backend
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user, pass })
+            });
+            
+            const data = await response.json();
+
+            if (data.success) {
+                btn.innerText = "Access Granted!";
+                btn.style.backgroundColor = "var(--brand-green)";
+                // Redirect user to the chart tool
+                window.location.href = data.redirect;
+            } else {
+                errorText.innerText = data.message || "Invalid Credentials";
+                errorText.style.display = 'block';
+                btn.innerText = "Connect to Network";
+            }
+        } catch (err) {
+            errorText.innerText = "Server error. Please try again.";
+            errorText.style.display = 'block';
+            btn.innerText = "Connect to Network";
+        }
+    }
+</script>
+
+</body>
+</html>
